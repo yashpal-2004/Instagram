@@ -1,0 +1,21 @@
+# Dependencies & build artifacts
+node_modules/
+dist/
+
+# Environment & local config
+.env
+.env.*
+.remote-code-express/
+
+# Personal Instagram export data
+your_instagram_activity/
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Editor directories
+.vscode/
+.idea/
