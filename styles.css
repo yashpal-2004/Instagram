@@ -22,11 +22,20 @@
 
 body {
   margin: 0;
-  font-family: "Plus Jakarta Sans", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: "Jersey 15", sans-serif;
+  font-size: 16px;
   background: var(--bg);
   color: var(--text);
-  line-height: 1.45;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
   -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
 }
 
 .hidden {
@@ -66,10 +75,11 @@ body {
 }
 
 .brand-name {
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 21px;
-  font-weight: 700;
-  letter-spacing: 0.01em;
+  font-family: "Jersey 15", sans-serif;
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1;
   color: var(--text);
 }
 
@@ -95,7 +105,7 @@ body {
   border-radius: 999px;
   background: var(--surface-subtle);
   color: var(--text);
-  font-size: 13px;
+  font-size: 16px;
   outline: none;
 }
 
@@ -231,13 +241,13 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 10px;
+  padding: 4px 11px;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text-muted);
-  font-size: 11.5px;
-  font-weight: 500;
+  font-size: 15px;
+  font-weight: 400;
   white-space: nowrap;
   cursor: pointer;
   flex-shrink: 0;
@@ -272,13 +282,13 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 6px 12px;
+  padding: 6px 13px;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--bg);
   color: var(--text);
-  font-size: 12.5px;
-  font-weight: 500;
+  font-size: 16px;
+  font-weight: 400;
   white-space: nowrap;
   cursor: pointer;
   flex-shrink: 0;
@@ -305,7 +315,7 @@ body {
 }
 
 .cat-pill-count {
-  font-size: 11px;
+  font-size: 14px;
   color: var(--text-muted);
 }
 
@@ -542,15 +552,16 @@ body {
 
 .page-title-wrap h1 {
   margin: 0;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 30px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  font-family: "Jersey 15", sans-serif;
+  font-size: 36px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.05;
   color: var(--text);
 }
 
 .posts-count {
-  font-size: 13px;
+  font-size: 16px;
   color: var(--text-muted);
 }
 
@@ -572,8 +583,8 @@ body {
   border: none;
   background: transparent;
   color: var(--text-muted);
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 400;
   padding: 5px 12px;
   border-radius: 7px;
   cursor: pointer;
@@ -590,8 +601,8 @@ body {
   border-radius: 10px;
   background: var(--surface);
   color: var(--text);
-  font-size: 12px;
-  font-weight: 500;
+  font-size: 15px;
+  font-weight: 400;
 }
 
 /* Creators You Save Most */
@@ -694,8 +705,8 @@ body {
 
 .creator-handle {
   width: 100%;
-  font-size: 11px;
-  font-weight: 500;
+  font-size: 14px;
+  font-weight: 400;
   color: var(--text);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -704,7 +715,7 @@ body {
 }
 
 .creator-saved-count {
-  font-size: 10px;
+  font-size: 13px;
   color: var(--text-muted);
 }
 
@@ -942,7 +953,7 @@ body {
   text-align: left;
   cursor: pointer;
   color: var(--text-muted);
-  font-size: 11px;
+  font-size: 14px;
 }
 
 .timeline-btn::before {
@@ -985,9 +996,10 @@ body {
 
 .month-heading h2 {
   margin: 0;
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: 21px;
-  font-weight: 700;
+  font-family: "Jersey 15", sans-serif;
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
   color: var(--text);
 }
 
@@ -1048,8 +1060,8 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 400;
 }
 
 .reel-duration {
@@ -1088,8 +1100,8 @@ body {
 }
 
 .reel-author-name {
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 400;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1097,8 +1109,8 @@ body {
 
 .reel-caption {
   margin: 0;
-  font-size: 11.5px;
-  line-height: 1.38;
+  font-size: 14.5px;
+  line-height: 1.25;
   color: #ffffff;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
   display: -webkit-box;
@@ -1118,8 +1130,8 @@ body {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 10px;
-  font-weight: 500;
+  font-size: 13px;
+  font-weight: 400;
   background: rgba(24, 24, 27, 0.72);
   border: 1px solid rgba(255, 255, 255, 0.16);
   padding: 2px 8px;

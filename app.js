@@ -69,7 +69,6 @@ const els = {
   searchInput: document.getElementById('search-input'),
   cloudStatus: document.getElementById('cloud-status'),
   jsonFileInput: document.getElementById('json-file-input'),
-  exportCsvBtn: document.getElementById('export-csv-btn'),
   viewTitle: document.getElementById('view-title'),
   resultCount: document.getElementById('result-count'),
   sortSelect: document.getElementById('sort-select'),
@@ -908,7 +907,6 @@ els.resetFiltersBtn.addEventListener('click', () => {
   renderAll();
 });
 
-els.exportCsvBtn.addEventListener('click', exportCsv);
 els.modalCloseBtn.addEventListener('click', closeModal);
 els.detailModal.addEventListener('click', (e) => {
   if (e.target === els.detailModal) closeModal();
@@ -1034,7 +1032,7 @@ els.playerDeleteBtn.addEventListener('click', () => {
   void deleteActiveItem();
 });
 
-els.jsonFileInput.addEventListener('change', async (e) => {
+els.jsonFileInput?.addEventListener('change', async (e) => {
   const file = e.target.files?.[0];
   if (!file) return;
   try {

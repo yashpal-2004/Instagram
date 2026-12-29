@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
@@ -41,16 +41,6 @@
 
       <div class="topbar-actions">
         <span class="cloud-status" id="cloud-status" title="Firebase Firestore storage status">Connecting...</span>
-        <label class="pill-btn" for="json-file-input" title="Load a JSON file">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-            <polyline points="17 8 12 3 7 8" />
-            <line x1="12" y1="3" x2="12" y2="15" />
-          </svg>
-          Load JSON
-          <input type="file" id="json-file-input" accept=".json" hidden />
-        </label>
-        <button class="pill-btn" id="export-csv-btn" type="button">Export CSV</button>
       </div>
     </div>
 
@@ -130,7 +120,10 @@
           <p>
             Select <strong>reels-organiser-posts.json</strong> to view your saved library, or serve this folder with a local server.
           </p>
-          <label class="pill-btn pill-primary" for="json-file-input">Choose reels-organiser-posts.json</label>
+          <label class="pill-btn pill-primary" for="json-file-input">
+            Choose reels-organiser-posts.json
+            <input type="file" id="json-file-input" accept=".json" hidden />
+          </label>
         </div>
 
         <div class="empty-card hidden" id="empty-state">
