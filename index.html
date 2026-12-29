@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Keepsake — Saved Instagram Archive</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="topbar">
+      <div class="topbar-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M6 3a2 2 0 0 0-2 2v16l8-4.5L20 21V5a2 2 0 0 0-2-2H6Z" />
+          </svg>
+        </div>
+        <span class="brand-name">Keepsake</span>
+      </div>
+
+      <div class="search-wrap">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <input
+          type="search"
+          id="search-input"
+          placeholder='Try "psychology", "@tanveerex", or "fitness"'
+          autocomplete="off"
+        />
+        <span class="shortcut-key">/</span>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="cloud-status" id="cloud-status" title="Firebase Firestore storage status">Connecting...</span>
+        <label class="pill-btn" for="json-file-input" title="Load a JSON file">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>
+          Load JSON
+          <input type="file" id="json-file-input" accept=".json" hidden />
+        </label>
+        <button class="pill-btn" id="export-csv-btn" type="button">Export CSV</button>
+      </div>
+    </div>
+
+    <!-- Horizontal Category Bar -->
+    <nav class="category-bar" aria-label="Categories">
+      <div class="category-bar-scroll" id="category-bar-scroll">
+        <button class="cat-pill active" id="nav-all-btn" type="button">
+          <span>All saved</span>
+          <span class="cat-pill-count" id="count-all">0</span>
+        </button>
+        <button class="cat-pill" id="nav-fav-btn" type="button">
+          <span>Favorites</span>
+          <span class="cat-pill-count" id="count-favorites">0</span>
+        </button>
+        <span class="cat-bar-divider" aria-hidden="true"></span>
+        <div class="category-list-horizontal" id="category-nav-list"></div>
+      </div>
+      <div class="subcategory-bar-scroll hidden" id="subcategory-bar"></div>
+    </nav>
+
+    <div class="app-layout">
+      <!-- Main Content -->
+      <main class="main-content">
+        <div class="page-header">
+          <div class="page-title-wrap">
+            <h1 id="view-title">All saved</h1>
+            <span class="posts-count" id="result-count">0 posts</span>
+            <span class="posts-count" id="sidebar-footer"></span>
+          </div>
+
+          <div class="page-controls">
+            <div class="segmented" role="group" aria-label="Post type filter">
+              <button class="seg-btn active" data-type="all" type="button">All</button>
+              <button class="seg-btn" data-type="reel" type="button">Reels</button>
+              <button class="seg-btn" data-type="post" type="button">Posts</button>
+            </div>
+
+            <select id="sort-select" class="sort-select" aria-label="Sort posts">
+              <option value="newest">Date posted (newest)</option>
+              <option value="recent">Recently saved</option>
+              <option value="oldest">Date posted (oldest)</option>
+              <option value="likes">Most liked</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Creators You Save Most -->
+        <section class="creators-block" id="creators-section">
+          <div class="creators-header">
+            <span class="section-kicker">CREATORS YOU SAVE MOST</span>
+            <button class="creators-toggle-link" id="toggle-creators-btn" type="button">Show all</button>
+          </div>
+          <div class="creators-row" id="creators-strip"></div>
+
+          <!-- All Creators Popover -->
+          <div class="all-creators-popover hidden" id="all-creators-popover">
+            <div class="all-creators-head">
+              <div>
+                <h3>All creators</h3>
+                <p>Everyone you have saved posts from</p>
+              </div>
+              <div class="all-creators-search">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                </svg>
+                <input type="search" id="creator-search-input" placeholder="Find a creator" autocomplete="off" />
+              </div>
+            </div>
+            <div class="all-creators-grid" id="all-creators-grid"></div>
+          </div>
+        </section>
+
+        <!-- Fallback for file:// -->
+        <div class="empty-card hidden" id="fallback-banner">
+          <h3>Load reels-organiser-posts.json</h3>
+          <p>
+            Select <strong>reels-organiser-posts.json</strong> to view your saved library, or serve this folder with a local server.
+          </p>
+          <label class="pill-btn pill-primary" for="json-file-input">Choose reels-organiser-posts.json</label>
+        </div>
+
+        <div class="empty-card hidden" id="empty-state">
+          <h3>No matching posts</h3>
+          <p>Try clearing your search, category, or creator filter.</p>
+          <button class="pill-btn" id="reset-filters-btn" type="button">Reset filters</button>
+        </div>
+
+        <!-- Timeline + Month Grouped Cards -->
+        <section class="library-panel" id="library-panel">
+          <aside class="timeline-rail" id="timeline-rail">
+            <div class="timeline-kicker">TIMELINE</div>
+            <div class="timeline-sub">by date posted</div>
+            <div class="timeline-list" id="timeline-list"></div>
+          </aside>
+
+          <div class="months-container" id="months-container"></div>
+        </section>
+
+        <div class="load-more-wrap hidden" id="load-more-wrap">
+          <button class="pill-btn" id="load-more-btn" type="button">Load more posts</button>
+        </div>
+      </main>
+    </div>
+
+    <!-- 9:16 Reel / Post Player Modal -->
+    <div class="player-backdrop hidden" id="detail-modal" role="dialog" aria-modal="true">
+      <div class="player-stage">
+        <div class="player-card">
+          <video
+            class="player-video hidden"
+            id="player-video"
+            controls
+            playsinline
+            autoplay
+            muted
+            loop
+            referrerpolicy="no-referrer"
+          ></video>
+          <iframe
+            class="player-embed hidden"
+            id="player-embed"
+            allow="autoplay; encrypted-media; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+          <img class="player-image hidden" id="player-image" alt="" referrerpolicy="no-referrer" />
+
+          <div class="player-top-bar">
+            <span class="player-counter" id="player-counter">1 of 1</span>
+            <div class="player-top-actions">
+              <button class="player-close-btn hidden" id="player-mute-btn" type="button" title="Toggle Mute" aria-label="Toggle Mute">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                  <line x1="23" y1="9" x2="17" y2="15" />
+                  <line x1="17" y1="9" x2="23" y2="15" />
+                </svg>
+              </button>
+              <button class="player-close-btn" id="modal-close-btn" type="button" aria-label="Close player">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="player-fallback hidden" id="player-fallback">
+            <p id="player-fallback-text">Preview unavailable in player.</p>
+            <a class="player-watch-btn" id="player-watch-btn" href="#" target="_blank" rel="noopener noreferrer">
+              Watch on Instagram
+            </a>
+          </div>
+
+          <div class="player-bottom-info">
+            <div class="player-author-row">
+              <span class="player-author-avatar" id="player-avatar">A</span>
+              <span class="player-author-handle" id="modal-author">@author</span>
+              <span class="player-author-fullname" id="player-fullname"></span>
+            </div>
+            <p class="player-caption" id="modal-caption"></p>
+            <div class="player-pills" id="player-pills"></div>
+            <div class="player-meta-line" id="modal-meta"></div>
+            <div class="player-meta-line hidden" id="modal-audio-wrap">
+              <span>&#9835; </span><span id="modal-audio"></span>
+            </div>
+            <div class="player-note-box hidden" id="player-note-box">
+              <textarea id="modal-notes" rows="2" placeholder="Add a personal note..."></textarea>
+              <button class="pill-btn pill-primary" id="modal-save-note-btn" type="button">Save Note</button>
+            </div>
+            <div class="player-category-box hidden" id="player-category-box">
+              <select id="player-category-select" aria-label="Select category"></select>
+              <input
+                type="text"
+                id="player-category-custom"
+                placeholder="Or type custom category (e.g. Travel › Spiti)"
+                autocomplete="off"
+              />
+              <button class="pill-btn pill-primary" id="player-save-cat-btn" type="button">Update Category</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="player-rail">
+          <button class="rail-btn" id="player-prev-btn" type="button" title="Previous (Up Arrow)">
+            <span class="rail-circle">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polyline points="18 15 12 9 6 15" />
+              </svg>
+            </span>
+            <span>Previous</span>
+          </button>
+
+          <button class="rail-btn" id="player-next-btn" type="button" title="Next (Down Arrow)">
+            <span class="rail-circle">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </span>
+            <span>Next</span>
+          </button>
+
+          <button class="rail-btn" id="modal-fav-btn" type="button" title="Toggle Favorite">
+            <span class="rail-circle" id="player-fav-circle">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+              </svg>
+            </span>
+            <span id="player-fav-label">Favorite</span>
+          </button>
+
+          <button class="rail-btn" id="player-note-toggle-btn" type="button" title="Add Note">
+            <span class="rail-circle">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 20h9" />
+                <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+              </svg>
+            </span>
+            <span>Note</span>
+          </button>
+
+          <button class="rail-btn" id="player-cat-toggle-btn" type="button" title="Change Category">
+            <span class="rail-circle">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
+                <line x1="7" y1="7" x2="7.01" y2="7" />
+              </svg>
+            </span>
+            <span>Category</span>
+          </button>
+
+          <a class="rail-btn" id="modal-open-link" href="#" target="_blank" rel="noopener noreferrer" title="Open on Instagram">
+            <span class="rail-circle">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                <polyline points="15 3 21 3 21 9" />
+                <line x1="10" y1="14" x2="21" y2="3" />
+              </svg>
+            </span>
+            <span>Instagram</span>
+          </a>
+
+          <button class="rail-btn" id="player-delete-btn" type="button" title="Delete Reel">
+            <span class="rail-circle rail-delete">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="3 6 5 6 21 6" />
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+              </svg>
+            </span>
+            <span>Delete</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

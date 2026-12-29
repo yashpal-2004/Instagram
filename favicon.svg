@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#35261C" />
+  <path
+    d="M21 17C21 15.3431 22.3431 14 24 14H40C41.6569 14 43 15.3431 43 17V49.5L32 42.5L21 49.5V17Z"
+    fill="url(#peachwood)"
+  />
+  <circle cx="32" cy="27" r="4" fill="#FCFAF7" />
+  <defs>
+    <linearGradient id="peachwood" x1="21" y1="14" x2="43" y2="49.5" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D89B6A" />
+      <stop offset="1" stop-color="#B86B3A" />
+    </linearGradient>
+  </defs>
+</svg>
