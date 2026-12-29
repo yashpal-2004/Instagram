@@ -579,6 +579,10 @@ function renderLibrary() {
     els.timelineList.appendChild(btn);
   }
 
+  const allCategoryOptions = Array.from(
+    new Set(state.allItems.map((i) => i.category).filter(Boolean)),
+  ).sort();
+
   els.monthsContainer.innerHTML = '';
   for (const g of orderedGroups) {
     const section = document.createElement('section');
@@ -616,10 +620,36 @@ function renderLibrary() {
             <p class="reel-caption${item.caption ? '' : ' muted'}">
               ${escapeHtml(item.caption || 'No caption')}
             </p>
-            <span class="reel-cat-pill">${escapeHtml(item.subCategory)}</span>
+            <select class="reel-cat-select" aria-label="Change category">
+              ${allCategoryOptions
+                .map(
+                  (cat) =>
+                    `<option value="${escapeAttr(cat)}"${cat === item.category ? ' selected' : ''}>${escapeHtml(
+                      cat.includes('›') ? cat.split('›').slice(1).join('›').trim() : cat,
+                    )}</option>`,
+                )
+                .join('')}
+              <option value="__custom__">+ Custom category...</option>
+            </select>
           </div>
         </div>
       `;
+
+      const catSelect = card.querySelector('.reel-cat-select');
+      catSelect.addEventListener('click', (e) => e.stopPropagation());
+      catSelect.addEventListener('change', (e) => {
+        e.stopPropagation();
+        let nextCategory = catSelect.value;
+        if (nextCategory === '__custom__') {
+          const typed = window.prompt('Enter category (e.g. Travel › Spiti):', item.category);
+          if (!typed || !typed.trim()) {
+            catSelect.value = item.category;
+            return;
+          }
+          nextCategory = typed.trim();
+        }
+        void updateItemCategory(item, nextCategory);
+      });
 
       const img = card.querySelector('img.reel-thumb');
       if (img) {
@@ -731,6 +761,26 @@ function populateCategorySelect(currentCategory) {
     .join('');
   if (currentCategory) {
     els.playerCatSelect.value = currentCategory;
+  }
+}
+
+async function updateItemCategory(item, nextCategory) {
+  const parts = nextCategory.split('›').map((s) => s.trim());
+  item.category = nextCategory;
+  item.topCategory = parts[0] || 'Uncategorized';
+  item.subCategory = parts[1] || item.topCategory;
+
+  if (state.activeModalItem?.key === item.key) {
+    renderModalItem(item);
+  }
+  renderAll();
+
+  try {
+    setCloudBadge('Saving category...', null);
+    await setDoc(doc(db, POSTS_COL, sanitizeDocId(item.key)), item, { merge: true });
+    setCloudBadge('Firebase Synced', 'synced');
+  } catch {
+    setCloudBadge('Local Only (Firestore rules)', 'error');
   }
 }
 
@@ -983,28 +1033,14 @@ els.playerCatToggleBtn.addEventListener('click', () => {
   els.playerCatBox.classList.toggle('hidden');
 });
 
-els.playerSaveCatBtn.addEventListener('click', async () => {
+els.playerSaveCatBtn.addEventListener('click', () => {
   const item = state.activeModalItem;
   if (!item) return;
 
   const customVal = els.playerCatCustom.value.trim();
   const nextCategory = customVal || els.playerCatSelect.value || 'Uncategorized';
-  const parts = nextCategory.split('›').map((s) => s.trim());
-  item.category = nextCategory;
-  item.topCategory = parts[0] || 'Uncategorized';
-  item.subCategory = parts[1] || item.topCategory;
-
   els.playerCatBox.classList.add('hidden');
-  renderModalItem(item);
-  renderAll();
-
-  try {
-    setCloudBadge('Saving category...', null);
-    await setDoc(doc(db, POSTS_COL, sanitizeDocId(item.key)), item, { merge: true });
-    setCloudBadge('Firebase Synced', 'synced');
-  } catch {
-    setCloudBadge('Local Only (Firestore rules)', 'error');
-  }
+  void updateItemCategory(item, nextCategory);
 });
 
 els.modalFavBtn.addEventListener('click', () => {

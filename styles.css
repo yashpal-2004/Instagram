@@ -1139,6 +1139,32 @@ textarea {
   color: rgba(255, 255, 255, 0.92);
 }
 
+.reel-cat-select {
+  align-self: flex-start;
+  max-width: 100%;
+  font-size: 13px;
+  font-weight: 400;
+  background: rgba(24, 24, 27, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 2px 6px;
+  border-radius: 6px;
+  color: rgba(255, 255, 255, 0.95);
+  cursor: pointer;
+  outline: none;
+  text-overflow: ellipsis;
+}
+
+.reel-cat-select:hover,
+.reel-cat-select:focus {
+  background: rgba(24, 24, 27, 0.95);
+  border-color: var(--accent-border);
+}
+
+.reel-cat-select option {
+  background: #18181b;
+  color: #ffffff;
+}
+
 .empty-card {
   background: var(--surface);
   border: 1px dashed #d4d4d8;
